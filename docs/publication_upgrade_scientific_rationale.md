@@ -610,25 +610,6 @@ Reviewed Swiss-Prot status alone will not qualify a sequence as an experimentall
 
 Only audited anchors will be used as ground-truth functional landmarks in the final phylogenetic and mechanistic interpretation.
 
-## Functional-anchor audit
-
-Purpose:
-
-Determine which reviewed hydrolase-, chlorinase- and fluorinase-like references have direct experimental support for the biochemical activity being used as their functional label.
-
-For each candidate anchor, record where possible:
-
-- exact accession and organism;
-- experimental biochemical evidence;
-- primary literature supporting the activity;
-- structural evidence, if available;
-- ligand/substrate state;
-- whether the exact protein or only a close homolog was experimentally characterized.
-
-Reviewed Swiss-Prot status alone will not qualify a sequence as an experimentally validated functional anchor.
-
-Only audited anchors will be used as ground-truth functional landmarks in the final phylogenetic and mechanistic interpretation.
-
 ## Hydrolase-mechanism residue mapping
 
 Purpose:
@@ -805,3 +786,58 @@ This chronology should not be rewritten later to make the final result appear pr
 5. Enzyme Engineering Renders Chlorinase the Activity of Fluorinase. Journal of Agricultural and Food Chemistry. 2024;72:1203-1212. doi:10.1021/acs.jafc.3c08185.
 
 6. He K, Yan Y, Feng S, Wang P, Zhang Z, Wang N. Two fluorinases prioritized from protein families of fluorinase, SAM-dependent chlorinase and hydroxide adenosyltransferase. Organic & Biomolecular Chemistry. 2025;23:318-322. doi:10.1039/D4OB01638F.
+
+# Reasoning update after DALI/UniProt adjudication (2026-12-15)
+
+The prospective structural-neighbour question was intentionally broad: would the modern O67940 structural neighborhood recover experimentally characterized hydrolases, halogenases, both, or neither?
+
+The completed DALI, RCSB, UniProt and primary-literature audit now answers that question at a higher resolution than originally expected.
+
+The high-Z neighborhood contains experimentally supported representatives of several catalytic phenotypes:
+
+- O58212 provides a direct SAM-hydrolase/HAT reference;
+- A4X3Q0 / SalL provides a direct chlorinase reference;
+- Q70GK9 provides a direct fluorinase reference with broader halogenase activity;
+- Q59045 / MJ1651 provides a direct SAM-hydrolase reference and experimentally tested negative chlorinase/fluorinase evidence under the reported conditions;
+- Q5SLF5 / TTHA0338 provides an additional direct SAM-hydrolase reference;
+- W0W999 / SsFlA provides direct fluorination, chlorination and SAM-hydrolysis evidence in the same biological candidate.
+
+The important result is therefore not simply that DALI recovered proteins with different database annotations.
+
+The stronger result is that the same structural family supports experimentally demonstrated, partly overlapping catalytic phenotypes.
+
+This changes the interpretation of global structural similarity.
+
+A high DALI Z-score remains strong evidence of structural relatedness, but it cannot be mapped one-to-one onto a unique biochemical activity. The PDB25 result makes this particularly clear: Q59045 is represented by 22UY in the redundancy-controlled high-Z neighborhood, yet the audited biochemical evidence supports SAM hydrolysis rather than the tested halogenase alternatives.
+
+W0W999 provides the complementary counterexample to mutually exclusive biochemical classes. Its experimentally supported fluorination, chlorination and hydrolysis activities show that "hydrolase", "chlorinase" and "fluorinase" cannot always be treated as separate terminal family labels.
+
+The working conceptual model is therefore revised from:
+
+`hydrolase versus chlorinase versus fluorinase`
+
+to:
+
+`shared SAM-utilizing structural family with different and sometimes overlapping nucleophile-handling catalytic phenotypes`
+
+This revision does not retrospectively invalidate the historical fluorinase-versus-chlorinase comparison. That comparison was reasonable for the evidence available in 2008 and remains useful as a historical calibration. The modern evidence instead shows why the old comparison is no longer sufficient as the complete hypothesis space.
+
+For O67940, the next useful question is therefore not which global structural class it belongs to. That level of the problem is already too coarse.
+
+The next discriminating question is whether its local catalytic architecture is more compatible with:
+
+- the experimentally characterized Asp–Arg–His water-activation geometry associated with SAM-hydrolase/HAT chemistry;
+- halogenase-compatible nucleophile-binding architecture;
+- or a mixed/other configuration that cannot be resolved from current structural evidence.
+
+This is why the next stage prioritizes local three-dimensional catalytic geometry and pocket architecture rather than additional global-fold searches.
+
+The inference boundary remains strict:
+
+- structural-family membership is not biochemical validation;
+- local geometric similarity will not by itself prove catalytic activity;
+- predicted atomic proximity will not automatically be called a hydrogen bond;
+- AlphaFold monomer structure cannot establish biological oligomeric state;
+- and no activity or substrate specificity will be assigned to O67940 without direct experimental evidence.
+
+This reasoning update records the change in interpretation after the DALI/UniProt/primary-literature evidence was observed. It does not replace the earlier prospective questions or make the final result appear predetermined.

@@ -2399,3 +2399,264 @@ This raw acquisition has not yet been used to infer protein function, catalytic 
 Next:
 
 Freeze the raw UniProt acquisition before deriving any biological annotation or evidence-summary tables.
+## 2026-12-15 — DALI-reference UniProt evidence adjudication and functional-anchor closure
+
+### Why this step was needed
+
+The preceding DALI/RCSB consolidation reduced the empirically defined O67940 high-Z structural neighborhood from 33 PDB entries to nine RCSB-linked UniProt reference proteins.
+
+The raw UniProtKB records for those nine proteins had already been frozen, but database names and reviewed status were deliberately not treated as biochemical validation.
+
+The next task was therefore to separate:
+
+- current database annotation;
+- experimentally supported biochemical claims;
+- deliberately tested negative results;
+- literature-derived identity bridges;
+- structural-neighborhood membership;
+- and interpretation relevant to O67940.
+
+The goal was not to assign O67940 function. The goal was to determine what experimentally supported activities are actually represented inside its modern structural neighborhood.
+
+### Frozen inputs
+
+Primary upstream reference-protein table:
+
+`results/active_site_structure/dali_structural_neighbors/biological_metadata/derived/entity_consolidation/O67940_rcsb_uniprot_consolidation.tsv`
+
+Frozen upstream SHA-256:
+
+`619f275436b038ce27d1b4dfece408e21ba5807a77105638786b5be13b42c37f`
+
+Raw UniProt acquisition:
+
+`results/active_site_structure/dali_structural_neighbors/biological_metadata/uniprot_audit/raw/uniprot_2026-11-26`
+
+UniProt release:
+
+`2026_04`
+
+Reference accessions:
+
+- Q9WZC8
+- O58212
+- A0A059WF38
+- A4X3Q0
+- A0A2T0T269
+- Q70GK9
+- W0W999
+- Q5SLF5
+- Q59045
+
+### Deterministic UniProt evidence extraction
+
+A permanent parser was created:
+
+`scripts/05_evolutionary_active_site_context/extract_uniprot_reference_evidence.py`
+
+SHA-256:
+
+`8c1226ad37e84f8cc51d703994f362e3184e0c9515e1faab6c6735af2f7ffd9c`
+
+The parser:
+
+- verifies the frozen upstream UniProt-consolidation SHA-256;
+- verifies the raw UniProt acquisition checksum targets;
+- requires the exact nine-accession input set;
+- joins the DALI/RCSB structural context;
+- extracts evidence-bearing UniProt comments and catalytic assertions;
+- retains evidence code, source, identifier and evidence path;
+- flags `ECO:0000269` manual experimental assertions;
+- does not assign a biochemical class;
+- and refuses to overwrite existing canonical outputs.
+
+Canonical outputs:
+
+`results/active_site_structure/dali_structural_neighbors/biological_metadata/uniprot_audit/derived/reference_evidence/O67940_uniprot_reference_registry.tsv`
+
+SHA-256:
+
+`41cbffc78288df0c856ed7c2fe921608a7452ab13c2295b637d3a217508a3e82`
+
+`results/active_site_structure/dali_structural_neighbors/biological_metadata/uniprot_audit/derived/reference_evidence/O67940_uniprot_reference_evidence_long.tsv`
+
+SHA-256:
+
+`45e1b19eae6dc3f4581229b78fdd2fcfae5356afeca21e12f0e176bdf79ce04f`
+
+`results/active_site_structure/dali_structural_neighbors/biological_metadata/uniprot_audit/derived/reference_evidence/O67940_uniprot_reference_audit_validation.tsv`
+
+SHA-256:
+
+`74d9a8c6bd83563fcaa57c849bfb69de5b59631cec63d0f5ca09e1e62e8bb1cc`
+
+Observed extraction state:
+
+- reference proteins: 9;
+- reviewed Swiss-Prot records: 6;
+- unreviewed TrEMBL records: 3;
+- evidence rows: 77;
+- accessions with direct experimental FUNCTION or CATALYTIC ACTIVITY evidence: 6;
+- exact duplicate evidence rows: 0;
+- raw-versus-derived inconsistencies detected: 0.
+
+The three derived outputs were independently regenerated from the unchanged frozen inputs and reproduced byte-for-byte.
+
+### Important annotation observations
+
+The field-specific audit showed that database labels do not have a uniform evidential meaning.
+
+Examples:
+
+- O58212 has direct experimental support for SAM-hydrolase activity.
+- A4X3Q0 / SalL has direct experimental chlorinase evidence.
+- Q70GK9 has direct experimental fluorinase evidence and documented chlorinase activity.
+- Q9WZC8 carries a predicted enzyme name but no direct experimental functional evidence in the frozen UniProt record.
+- A0A059WF38 carries a submitted database label that does not by itself establish the biochemical interpretation associated with the ClA1 structural literature.
+- A0A2T0T269 carries a predicted chlorinase/fluorinase-style name but still requires exact primary-literature identity adjudication before being used as a functional anchor.
+- W0W999 is experimentally associated with fluorination, chlorination and SAM hydrolysis.
+- Q5SLF5 and Q59045 have direct experimental SAM-hydrolase support.
+
+Therefore protein names, EC labels and reviewed status were not converted directly into functional classes.
+
+### Primary-source extension for Q59045, Q5SLF5 and W0W999
+
+The three reviewed DALI-linked candidates Q59045, Q5SLF5 and W0W999 were already present in the frozen reviewed-candidate registry but remained `not_audited`.
+
+Identity bridges were established using the frozen UniProt and RCSB layers:
+
+- Q59045 ↔ MJ1651; DALI-linked PDB entries include 22UY and 2F4N;
+- Q5SLF5 ↔ TTHA0338; DALI-linked PDB entry 2CW5;
+- W0W999 ↔ SsFlA / flA1; DALI-linked PDB entries 5LMZ and 5B6I.
+
+The exact final recombinant assay constructs were not reconstructed, so the biochemical evidence records retain:
+
+`construct_state = unclear`
+
+Primary experimental source:
+
+Yu et al., 2023, Science, PMID 36996195, DOI 10.1126/science.adf2465.
+
+Frozen local source files:
+
+`results/functional_anchor_audit/raw/shared/PMID36996195/PMID36996195_pubmed.xml`
+
+`results/functional_anchor_audit/raw/shared/PMID36996195/PMID36996195_Yu_2023_Science.pdf`
+
+These files are provenance-registered and checksum-frozen.
+
+### Evidence records FAE0014–FAE0020
+
+Seven evidence records were added to the canonical functional-anchor evidence table.
+
+Q59045 / MJ1651:
+
+- FAE0014: direct SAM-hydrolase activity;
+- FAE0015: chlorinase claim contradicted under the reported experimental conditions;
+- FAE0016: fluorinase claim contradicted under the reported experimental conditions.
+
+Q5SLF5 / TTHA0338:
+
+- FAE0017: direct SAM-hydrolase activity.
+
+No separate negative chlorinase or fluorinase record was created for Q5SLF5 because the primary article inspected here did not support those negative statements as explicitly as it did for MJ1651.
+
+W0W999 / SsFlA:
+
+- FAE0018: direct fluorinase activity;
+- FAE0019: direct chlorinase activity;
+- FAE0020: direct SAM-hydrolase activity.
+
+Each new evidence record is linked to:
+
+- the primary Science article;
+- the corresponding frozen UniProt identity record;
+- and the frozen RCSB identity bridge.
+
+### Candidate-level adjudication
+
+Three candidate-specific interpretation documents were created:
+
+`results/functional_anchor_audit/Q59045_anchor_interpretation.md`
+
+`results/functional_anchor_audit/Q5SLF5_anchor_interpretation.md`
+
+`results/functional_anchor_audit/W0W999_anchor_interpretation.md`
+
+The candidate registry was then updated only after those interpretations were completed.
+
+Final statuses:
+
+- Q59045 → `direct_functional_anchor`
+- Q5SLF5 → `direct_functional_anchor`
+- W0W999 → `direct_functional_anchor`
+
+The earlier audited anchors remain:
+
+- O58212 → `direct_functional_anchor`
+- A4X3Q0 → `direct_functional_anchor`
+- Q70GK9 → `direct_functional_anchor`
+
+Other reviewed candidates remain `not_audited`; they were not promoted merely because they occur in the broader sequence-reference set.
+
+### Scientific interpretation
+
+The high-Z O67940 structural neighborhood is not a single biochemical class.
+
+It contains experimentally supported examples of:
+
+- SAM hydrolysis;
+- chlorination;
+- fluorination;
+- and overlapping fluorination/chlorination/hydrolysis in the same protein.
+
+W0W999 is the critical observation because it prevents the neighborhood from being represented honestly as three mutually exclusive biochemical classes.
+
+Q59045 is also particularly informative because it is represented in the redundancy-controlled PDB25 DALI result through 22UY, yet the audited biochemical evidence supports SAM hydrolysis rather than the tested chlorinase or fluorinase alternatives.
+
+Therefore:
+
+> global structural similarity in this family establishes strong structural-family context but is not sufficient to assign a unique nucleophile-dependent biochemical activity.
+
+### Supported claim
+
+The modern O67940 DALI neighborhood contains experimentally characterized proteins spanning SAM-hydrolase, chlorinase, fluorinase and multifunctional catalytic phenotypes.
+
+This materially broadens the biological interpretation beyond the historical two-reference fluorinase-versus-chlorinase comparison.
+
+### What this does not prove
+
+This evidence does not establish:
+
+- that O67940 is a SAM hydrolase;
+- that O67940 is a chlorinase;
+- that O67940 is a fluorinase;
+- that O67940 is multifunctional;
+- that a DALI Z-score is a biochemical classifier;
+- that proteins sharing the global fold use identical catalytic mechanisms;
+- or that the exact physiological substrate or nucleophile preference of O67940 is known.
+
+### Reasoning consequence
+
+The working model was revised from a largely mutually exclusive:
+
+`hydrolase versus chlorinase versus fluorinase`
+
+comparison to:
+
+`shared structural family with different and sometimes overlapping nucleophile-handling catalytic phenotypes`
+
+This change was made after the structural-neighborhood and primary-literature evidence were observed. It was not a prospective assumption.
+
+### Next
+
+The next discriminating analysis is local catalytic architecture rather than further global-fold classification.
+
+Priority comparison:
+
+- O67940 D69 / R76 / H126 versus the experimentally anchored PH0463 D68 / R75 / H127 water-activation network;
+- O67940 V67 / G127 versus the corresponding SalL and fluorinase pocket positions;
+- local three-dimensional geometry after fixed structural alignment;
+- ligand/pocket context where experimentally available.
+
+Predicted proximity will not be equated with hydrogen bonding, and the AlphaFold monomer will not be used to infer oligomeric assembly.
