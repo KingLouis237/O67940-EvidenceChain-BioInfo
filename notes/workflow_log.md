@@ -2837,3 +2837,34 @@ The 1RQP numbering audit confirmed that Thr75 and Ser158 use identical author an
 No geometry result or functional classification was inspected before this strategy was fixed.
 
 The next implementation step is to install and record a structure-parsing library version, build the deterministic geometry workflow, validate the ligand atom registry and structural transformations, and only then calculate the prospectively defined measurements.
+
+## 2026-12-15 — Local-geometry software environment frozen
+
+The quantitative local catalytic-geometry stage uses the existing `methods_bioinfo` conda environment with a newly pinned Gemmi installation.
+
+Verified analysis environment:
+
+- Python: 3.11.15
+- Gemmi: 0.7.5
+- Gemmi installation route: pip binary wheel only
+- TM-align: 20220227
+- NumPy: 2.4.6
+- pip dependency consistency: `pip check` reported no broken requirements
+
+Gemmi was installed with:
+
+`python -m pip install --only-binary=:all: gemmi==0.7.5`
+
+The installation used the CPython 3.11 Linux binary wheel rather than a local source build.
+
+Frozen environment snapshot:
+
+`metadata/environment_snapshots/methods_bioinfo_local_geometry_2026-12-15.yml`
+
+SHA-256:
+
+`1d619d168fb823904dd452b61c10d213ab231ce848e5420cde4876cdec3aba24`
+
+This environment freeze precedes creation of the local-geometry input registry and all quantitative residue-distance calculations.
+
+`metadata/version_history.tsv` was intentionally not modified because it records project/release milestones rather than individual software-package installations.
