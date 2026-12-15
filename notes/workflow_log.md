@@ -2802,3 +2802,38 @@ Before calculating any distances, define and freeze a prospective local-geometry
 - and interpretation boundaries.
 
 Only after that strategy is frozen will the quantitative geometry implementation begin.
+
+## 2026-12-15 — Prospective local catalytic-geometry strategy frozen
+
+The local catalytic-geometry analysis was prospectively specified before any quantitative local-distance results were calculated.
+
+Frozen strategy:
+
+`results/active_site_structure/local_geometry/O67940_local_geometry_strategy.md`
+
+SHA-256:
+
+`4a7ac066dcc1e3967a7e2484f69977c8c79753d2e6462bf7c3538d3818589d19`
+
+The strategy fixes the following analysis boundaries in advance:
+
+- O67940 D69/R76/H126 versus the experimentally anchored PH0463 D68/R75/H127 network;
+- O67940 V67/G127 versus the mapped SalL Y70/G131 and FDAS T75/S158 positions;
+- author/PDB residue numbering as the primary experimental landmark key, with mmCIF label numbering retained explicitly;
+- whole-chain rather than active-site-guided structural alignment;
+- alignment-independent C-alpha, C-beta and functional-group geometry where applicable;
+- separate treatment of chemically non-equivalent halogenase-pocket residues;
+- biological-assembly-aware analysis of the experimental references;
+- retention of all symmetry-equivalent experimental sites rather than selection of the best-matching site;
+- O67940 AlphaFold monomer only, with no manufactured oligomeric interface;
+- pLDDT plus directed PAE values for confidence calibration of O67940 local and relative geometry;
+- experimental resolution, occupancy, B-factor and alternate-conformation state as coordinate-quality context;
+- a ligand atom-identity registry to be frozen before ligand-distance calculations;
+- systematic projected-reference ligand rules rather than selective post hoc ligand placement;
+- and no post hoc composite hydrolase, chlorinase or fluorinase score.
+
+The 1RQP numbering audit confirmed that Thr75 and Ser158 use identical author and label sequence numbering in chains A, B and C.
+
+No geometry result or functional classification was inspected before this strategy was fixed.
+
+The next implementation step is to install and record a structure-parsing library version, build the deterministic geometry workflow, validate the ligand atom registry and structural transformations, and only then calculate the prospectively defined measurements.
