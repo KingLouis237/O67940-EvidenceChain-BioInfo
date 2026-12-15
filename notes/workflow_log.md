@@ -2868,3 +2868,59 @@ SHA-256:
 This environment freeze precedes creation of the local-geometry input registry and all quantitative residue-distance calculations.
 
 `metadata/version_history.tsv` was intentionally not modified because it records project/release milestones rather than individual software-package installations.
+
+## 2026-12-15 — Local catalytic-geometry input registry frozen
+
+The local catalytic-geometry input specification was frozen before any quantitative residue-distance, landmark-specific PAE, RMSD or projected-ligand result was calculated.
+
+Permanent registry builder:
+
+`scripts/05_evolutionary_active_site_context/build_local_geometry_input_registry.py`
+
+SHA-256:
+
+`d1f126e50a8c6bec092201ff638a84dfee3422048af9a79574c37a26514f0562`
+
+Canonical input registry:
+
+`results/active_site_structure/local_geometry/O67940_local_geometry_input_registry.tsv`
+
+SHA-256:
+
+`c03f345b0a5c21a2b78eccac553b0ebd6476ac7673f614e460f2410f993e879f`
+
+Validation table:
+
+`results/active_site_structure/local_geometry/O67940_local_geometry_input_registry_validation.tsv`
+
+SHA-256:
+
+`3448a070c5fac37cf4cb89c2183bca9e86a199e27b046fc5f0d9e03bbc7447d5`
+
+The registry contains 29 records:
+
+- 16 mechanistic-landmark records;
+- 11 prospectively selected ligand-atom records;
+- 2 AlphaFold confidence-source records.
+
+The landmark layer fixes the prospectively specified O67940, PH0463/2WR8, SalL/2Q6I and FDAS/1RQP residue identities and preserves author/PDB versus mmCIF label numbering explicitly.
+
+The ligand layer fixes the chemically homologous adenosyl 5-prime carbon (`C5'`) as the primary cross-reference where available, with SAH/SAM sulfur, 5CD chlorine and methionine sulfur retained as secondary chemistry-specific references. PEG components in 2Q6I are explicitly excluded from the mechanistic ligand layer.
+
+During implementation, mmCIF serialization quoting was found to be distinct from chemical atom identity. The builder therefore normalizes enclosing CIF quotes so that atom names such as `C5'` are stored as chemical identifiers rather than serialization tokens.
+
+The selected experimental biological assemblies were independently verified from the deposited mmCIF metadata:
+
+- 2WR8 assembly 1: trimeric, author-and-software-defined, operation expression `1,2,3`;
+- 2Q6I assembly 1: trimeric, author-and-software-defined, operation expression `1,2,3`; the alternative software-defined hexamer was not selected;
+- 1RQP assembly 1: hexameric, author-defined, operation expression `1,2`.
+
+The registry distinguishes the current deposited asymmetric-unit coordinate context from the prospectively selected biological-assembly target. Symmetry-expanded biological-assembly coordinates have not yet been generated.
+
+O67940 remains the validated AlphaFold monomer. No oligomeric state is inferred or constructed for O67940.
+
+The AlphaFold confidence sources are fixed to the canonical model PDB and the unique 251 x 251 predicted-aligned-error JSON. Landmark-specific PAE values were not inspected before this input freeze.
+
+The registry and validation table were regenerated from the permanent builder and reproduced byte-for-byte with identical SHA-256 values.
+
+This checkpoint therefore closes the input-definition stage. Subsequent local-geometry calculations must consume this frozen specification and must not silently alter residue identities, ligand atoms, assembly targets or confidence sources.
