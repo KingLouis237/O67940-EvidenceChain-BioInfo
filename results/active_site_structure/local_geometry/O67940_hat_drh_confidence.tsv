@@ -1,0 +1,10 @@
+record_type	role_i	residue_i	role_j	residue_j	value	unit	direction	notes
+pLDDT	D69_HAT	ASP69			95.44	score_0_to_100	not_applicable	AlphaFold CA-atom B-factor field.
+pLDDT	R76_HAT	ARG76			94.12	score_0_to_100	not_applicable	AlphaFold CA-atom B-factor field.
+pLDDT	H126_HAT	HIS126			96.06	score_0_to_100	not_applicable	AlphaFold CA-atom B-factor field.
+PAE	D69_HAT	ASP69	R76_HAT	ARG76	2	angstrom	error_at_R_when_aligned_on_D	AFDB JSON PAE: expected positional error at residue_j when aligned on residue_i; source values are rounded to the nearest integer.
+PAE	R76_HAT	ARG76	D69_HAT	ASP69	2	angstrom	error_at_D_when_aligned_on_R	AFDB JSON PAE: expected positional error at residue_j when aligned on residue_i; source values are rounded to the nearest integer.
+PAE	D69_HAT	ASP69	H126_HAT	HIS126	2	angstrom	error_at_H_when_aligned_on_D	AFDB JSON PAE: expected positional error at residue_j when aligned on residue_i; source values are rounded to the nearest integer.
+PAE	H126_HAT	HIS126	D69_HAT	ASP69	2	angstrom	error_at_D_when_aligned_on_H	AFDB JSON PAE: expected positional error at residue_j when aligned on residue_i; source values are rounded to the nearest integer.
+PAE	R76_HAT	ARG76	H126_HAT	HIS126	1	angstrom	error_at_H_when_aligned_on_R	AFDB JSON PAE: expected positional error at residue_j when aligned on residue_i; source values are rounded to the nearest integer.
+PAE	H126_HAT	HIS126	R76_HAT	ARG76	2	angstrom	error_at_R_when_aligned_on_H	AFDB JSON PAE: expected positional error at residue_j when aligned on residue_i; source values are rounded to the nearest integer.

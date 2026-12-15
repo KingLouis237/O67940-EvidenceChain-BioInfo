@@ -1,0 +1,10 @@
+check_id	status	detail
+gemmi_version	PASS	Gemmi 0.7.5
+input_registry_checksum	PASS	results/active_site_structure/local_geometry/O67940_local_geometry_input_registry.tsv sha256=c03f345b0a5c21a2b78eccac553b0ebd6476ac7673f614e460f2410f993e879f
+registry_row_count	PASS	29 frozen input records
+alphafold_numbering	PASS	O67940 chain A continuous residues 1..251
+hat_landmarks	PASS	O67940 D69/R76/H126 and 2WR8 D68/R75/H127 resolved uniquely from frozen registry
+geometry_rows	PASS	6 C-alpha pairwise-distance rows
+plddt_rows	PASS	3 O67940 landmark pLDDT rows
+pae_rows	PASS	6 directed O67940 PAE rows
+scope_boundary	PASS	No C-beta, side-chain-contact, ligand, assembly-expansion or functional-classification analysis performed

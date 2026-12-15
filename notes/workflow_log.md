@@ -2924,3 +2924,71 @@ The AlphaFold confidence sources are fixed to the canonical model PDB and the un
 The registry and validation table were regenerated from the permanent builder and reproduced byte-for-byte with identical SHA-256 values.
 
 This checkpoint therefore closes the input-definition stage. Subsequent local-geometry calculations must consume this frozen specification and must not silently alter residue identities, ligand atoms, assembly targets or confidence sources.
+
+## 2026-12-15 — First quantitative D/R/H backbone-geometry layer frozen
+
+The first prospectively specified quantitative local-geometry analysis compared the intrachain C-alpha topology of O67940 D69/R76/H126 with the experimentally determined PH0463/2WR8 D68/R75/H127 positions.
+
+Permanent calculation script:
+
+`scripts/05_evolutionary_active_site_context/calculate_hat_drh_ca_geometry.py`
+
+SHA-256:
+
+`84389aff12c1e4a6505f9d51d93e7521aa6cf75d6a6b51cbbd1b09be296b3fe8`
+
+Derived C-alpha geometry:
+
+`results/active_site_structure/local_geometry/O67940_hat_drh_ca_geometry.tsv`
+
+SHA-256:
+
+`13a326f6952b839595dc2b4cd777500c058f16802b051636fde20ca3564e3517`
+
+AlphaFold confidence table:
+
+`results/active_site_structure/local_geometry/O67940_hat_drh_confidence.tsv`
+
+SHA-256:
+
+`e7bc61cf47bfe5c439da37052f7a8542c69a25c4ce6e9b9fc702f5f9c65a9571`
+
+Validation table:
+
+`results/active_site_structure/local_geometry/O67940_hat_drh_ca_geometry_validation.tsv`
+
+SHA-256:
+
+`479d02605f857415c68ce898a775d574c0a1bde0aa6d7c198449556fd509294a`
+
+Observed C-alpha pairwise distances:
+
+- O67940 D69-R76: 9.4273 A
+- PH0463 D68-R75: 9.4227 A
+- difference: +0.0046 A
+
+- O67940 D69-H126: 8.9566 A
+- PH0463 D68-H127: 8.5524 A
+- difference: +0.4042 A
+
+- O67940 R76-H126: 11.0600 A
+- PH0463 R75-H127: 11.6346 A
+- difference: -0.5746 A
+
+The O67940 mapped D/R/H positions therefore form a C-alpha-level local spatial topology broadly comparable to the experimentally characterized PH0463 D/R/H arrangement.
+
+This result supports local backbone-level structural compatibility only. It does not establish equivalent side-chain interactions, hydrogen bonds, catalytic mechanism, substrate specificity or SAM-hydrolase activity.
+
+O67940 landmark pLDDT values were:
+
+- D69: 95.44
+- R76: 94.12
+- H126: 96.06
+
+Directed AlphaFold predicted aligned error values among these landmarks were 1-2 A. These values support high model confidence in the local residues and their relative placement, but are not treated as error bars on the measured C-alpha distances or as experimental uncertainty.
+
+The PAE JSON convention was explicitly corrected before freezing: matrix element PAE[i][j] is recorded as expected positional error at residue j when aligned on residue i. The source PAE values are integer-rounded and are retained without artificial decimal precision.
+
+No C-beta, terminal side-chain, ligand-relative, biological-assembly-expanded or functional-classification analysis was included in this layer.
+
+The outputs were regenerated deterministically and reproduced byte-for-byte before freezing.
