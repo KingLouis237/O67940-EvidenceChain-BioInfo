@@ -3042,3 +3042,87 @@ This result complements the previously frozen C-alpha topology result, but C-bet
 No terminal functional-group distances, centroid geometry, ligand-relative measurements, biological-assembly expansion or functional classification were performed in this layer.
 
 The outputs were regenerated deterministically and reproduced byte-for-byte before freezing.
+
+## 2026-12-16 — HAT D/R/H functional-group geometry frozen
+
+The prospectively specified functional-group geometry layer compared the chemically relevant terminal heavy-atom arrangement of O67940 D69/R76/H126 with PH0463/2WR8 D68/R75/H127.
+
+Permanent calculation script:
+
+`scripts/05_evolutionary_active_site_context/calculate_hat_drh_functional_geometry.py`
+
+SHA-256:
+
+`e7c59f0c94347f3b543d2c120286187f12dcbf32e837fb647685faefcf9adf2a`
+
+Derived functional-group geometry:
+
+`results/active_site_structure/local_geometry/O67940_hat_drh_functional_geometry.tsv`
+
+SHA-256:
+
+`6f7f31e83e2f3798b59e2ce8f26846627e64dd28069f574f9591c508463530ff`
+
+Functional-atom coordinate-quality table:
+
+`results/active_site_structure/local_geometry/O67940_hat_drh_functional_atom_quality.tsv`
+
+SHA-256:
+
+`5d52004f7fc7457f144d03e3e61068723876c75e14debbfae0221de9b26f6514`
+
+Validation table:
+
+`results/active_site_structure/local_geometry/O67940_hat_drh_functional_geometry_validation.tsv`
+
+SHA-256:
+
+`a169131981161fc18ea8ed51cb137fa7d858bc3f91f1fb7bbc52508174502bd0`
+
+Predefined functional groups were:
+
+- Asp: OD1, OD2
+- Arg: NE, NH1, NH2
+- His: ND1, NE2
+
+Two measurements were made prospectively for each D-R, D-H and R-H pair: the minimum cross-group functional-heavy-atom distance and the distance between unweighted Cartesian functional-group centroids.
+
+Observed minimum distances:
+
+- O67940 D69-R76: OD2-NH2 = 2.6074 A
+- PH0463 D68-R75: OD2-NH2 = 2.6776 A
+- difference: -0.0702 A
+
+- O67940 D69-H126: OD2-ND1 = 4.8201 A
+- PH0463 D68-H127: OD2-ND1 = 4.6006 A
+- difference: +0.2195 A
+
+- O67940 R76-H126: NH2-ND1 = 3.0166 A
+- PH0463 R75-H127: NH2-ND1 = 2.9509 A
+- difference: +0.0657 A
+
+Observed functional-group centroid distances:
+
+- O67940 D-R: 3.4027 A
+- PH0463 D-R: 3.4326 A
+- difference: -0.0299 A
+
+- O67940 D-H: 6.6089 A
+- PH0463 D-H: 6.1362 A
+- difference: +0.4727 A
+
+- O67940 R-H: 4.7880 A
+- PH0463 R-H: 4.7909 A
+- difference: -0.0029 A
+
+Together with the previously frozen C-alpha and C-beta layers, these observations support a predicted O67940 D69/R76/H126 arrangement that is geometrically compatible with the experimentally characterized PH0463 D68/R75/H127 architecture across backbone, side-chain-root and terminal functional-group levels.
+
+This is a structural-compatibility result, not a biochemical-function assignment. The O67940 side-chain coordinates remain predicted. High residue pLDDT does not experimentally validate exact rotamers, protonation states, hydrogen bonds or catalytic chemistry.
+
+The experimental 2WR8 comparison has a reported high-resolution limit of 1.770 A. All selected 2WR8 functional atoms had occupancy 1.00 and no alternate conformations; their B_iso values were retained as coordinate-quality context.
+
+Minimum group distances are used rather than requiring arbitrary correspondence between chemically equivalent atom labels such as Asp OD1/OD2 or Arg NH1/NH2. Functional-group centroids provide a complementary group-level measurement.
+
+No measured N-O or N-N separation was classified as a hydrogen bond, salt bridge or catalytic contact. No ligand-relative geometry, biological-assembly-expanded contact analysis or functional classification was performed.
+
+The outputs were regenerated deterministically and reproduced byte-for-byte before freezing.

@@ -1,0 +1,11 @@
+check_id	status	detail
+gemmi_version	PASS	Gemmi 0.7.5
+input_registry_checksum	PASS	results/active_site_structure/local_geometry/O67940_local_geometry_input_registry.tsv sha256=c03f345b0a5c21a2b78eccac553b0ebd6476ac7673f614e460f2410f993e879f
+functional_atom_definition	PASS	Asp=OD1,OD2; Arg=NE,NH1,NH2; His=ND1,NE2
+functional_atom_inventory	PASS	all required functional atoms present in frozen landmark atom inventories
+coordinate_quality	PASS	all selected functional atoms uniquely resolved with occupancy 1.00 and no alternate conformations
+experimental_resolution	PASS	2WR8 high-resolution limit extracted from mmCIF: 1.770 A
+geometry_rows	PASS	12 geometry rows: three residue pairs x two structures x two predefined measurement types
+quality_rows	PASS	14 functional-atom quality rows
+assembly_scope	PASS	intrachain geometry only; biological-assembly expansion not required because rigid-body assembly transforms preserve within-protomer distances
+scope_boundary	PASS	No hydrogen-bond, salt-bridge, catalytic-contact, ligand-relative or functional-classification claim performed

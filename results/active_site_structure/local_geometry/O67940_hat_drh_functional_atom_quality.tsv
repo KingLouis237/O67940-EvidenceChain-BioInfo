@@ -1,0 +1,15 @@
+structure_id	role_id	residue	atom_name	occupancy	altloc	coordinate_quality_value	coordinate_quality_type	resolution_angstrom	evidence_scope
+O67940	D69_HAT	ASP69	OD1	1.00	.	95.44	AlphaFold_pLDDT_in_PDB_B_factor_field	not_applicable	predicted_coordinate_quality
+O67940	D69_HAT	ASP69	OD2	1.00	.	95.44	AlphaFold_pLDDT_in_PDB_B_factor_field	not_applicable	predicted_coordinate_quality
+O67940	R76_HAT	ARG76	NE	1.00	.	94.12	AlphaFold_pLDDT_in_PDB_B_factor_field	not_applicable	predicted_coordinate_quality
+O67940	R76_HAT	ARG76	NH1	1.00	.	94.12	AlphaFold_pLDDT_in_PDB_B_factor_field	not_applicable	predicted_coordinate_quality
+O67940	R76_HAT	ARG76	NH2	1.00	.	94.12	AlphaFold_pLDDT_in_PDB_B_factor_field	not_applicable	predicted_coordinate_quality
+O67940	H126_HAT	HIS126	ND1	1.00	.	96.06	AlphaFold_pLDDT_in_PDB_B_factor_field	not_applicable	predicted_coordinate_quality
+O67940	H126_HAT	HIS126	NE2	1.00	.	96.06	AlphaFold_pLDDT_in_PDB_B_factor_field	not_applicable	predicted_coordinate_quality
+2WR8	D68_HAT	ASP68	OD1	1.00	.	39.02	experimental_B_iso_or_equiv	1.770	experimental_coordinate_quality
+2WR8	D68_HAT	ASP68	OD2	1.00	.	40.87	experimental_B_iso_or_equiv	1.770	experimental_coordinate_quality
+2WR8	R75_HAT	ARG75	NE	1.00	.	39.79	experimental_B_iso_or_equiv	1.770	experimental_coordinate_quality
+2WR8	R75_HAT	ARG75	NH1	1.00	.	40.39	experimental_B_iso_or_equiv	1.770	experimental_coordinate_quality
+2WR8	R75_HAT	ARG75	NH2	1.00	.	38.33	experimental_B_iso_or_equiv	1.770	experimental_coordinate_quality
+2WR8	H127_HAT	HIS127	ND1	1.00	.	37.76	experimental_B_iso_or_equiv	1.770	experimental_coordinate_quality
+2WR8	H127_HAT	HIS127	NE2	1.00	.	38.97	experimental_B_iso_or_equiv	1.770	experimental_coordinate_quality
