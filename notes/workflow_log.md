@@ -2992,3 +2992,53 @@ The PAE JSON convention was explicitly corrected before freezing: matrix element
 No C-beta, terminal side-chain, ligand-relative, biological-assembly-expanded or functional-classification analysis was included in this layer.
 
 The outputs were regenerated deterministically and reproduced byte-for-byte before freezing.
+
+## 2026-12-16 — HAT D/R/H C-beta side-chain-root geometry frozen
+
+The prospectively specified C-beta geometry layer compared the side-chain-root spacing of O67940 D69/R76/H126 with the experimentally determined PH0463/2WR8 D68/R75/H127 positions.
+
+Permanent calculation script:
+
+`scripts/05_evolutionary_active_site_context/calculate_hat_drh_cb_geometry.py`
+
+SHA-256:
+
+`1e8c86f9039fa375c6830429f66dff8e1ee2946b69cd74e1fc7836bd6d07ef1c`
+
+Derived C-beta geometry:
+
+`results/active_site_structure/local_geometry/O67940_hat_drh_cb_geometry.tsv`
+
+SHA-256:
+
+`49e8953621afefebcfea11817b34452a6f36eb050b11451b54df85d18322c253`
+
+Validation table:
+
+`results/active_site_structure/local_geometry/O67940_hat_drh_cb_geometry_validation.tsv`
+
+SHA-256:
+
+`bae81cdc9081c69958de54f4c60d7e3b28f3feb543245a674b307644ff6aed07`
+
+Observed C-beta pairwise distances:
+
+- O67940 D69-R76: 7.7271 A
+- PH0463 D68-R75: 7.9957 A
+- difference: -0.2686 A
+
+- O67940 D69-H126: 6.6719 A
+- PH0463 D68-H127: 6.2620 A
+- difference: +0.4099 A
+
+- O67940 R76-H126: 9.2420 A
+- PH0463 R75-H127: 9.6760 A
+- difference: -0.4340 A
+
+The mapped O67940 D/R/H residues therefore preserve broadly comparable C-beta-level side-chain-root spacing relative to the experimentally characterized PH0463 positions.
+
+This result complements the previously frozen C-alpha topology result, but C-beta geometry is not treated as side-chain orientation, functional-group interaction geometry, hydrogen-bond evidence, catalytic-mechanism evidence or biochemical-function evidence.
+
+No terminal functional-group distances, centroid geometry, ligand-relative measurements, biological-assembly expansion or functional classification were performed in this layer.
+
+The outputs were regenerated deterministically and reproduced byte-for-byte before freezing.

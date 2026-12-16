@@ -1,0 +1,7 @@
+structure_id	structure_state	coordinate_context	chain	pair_id	role_a	residue_a	role_b	residue_b	atom_a	atom_b	distance_angstrom	measurement_scope	evidence_scope
+O67940	predicted	predicted_monomer	A	D-R	D69_HAT	ASP69	R76_HAT	ARG76	CB	CB	7.7271	side_chain_root_spacing	predicted_side_chain_root_geometry
+O67940	predicted	predicted_monomer	A	D-H	D69_HAT	ASP69	H126_HAT	HIS126	CB	CB	6.6719	side_chain_root_spacing	predicted_side_chain_root_geometry
+O67940	predicted	predicted_monomer	A	R-H	R76_HAT	ARG76	H126_HAT	HIS126	CB	CB	9.2420	side_chain_root_spacing	predicted_side_chain_root_geometry
+2WR8	experimental	deposited_asymmetric_unit	A	D-R	D68_HAT	ASP68	R75_HAT	ARG75	CB	CB	7.9957	side_chain_root_spacing	experimental_side_chain_root_geometry
+2WR8	experimental	deposited_asymmetric_unit	A	D-H	D68_HAT	ASP68	H127_HAT	HIS127	CB	CB	6.2620	side_chain_root_spacing	experimental_side_chain_root_geometry
+2WR8	experimental	deposited_asymmetric_unit	A	R-H	R75_HAT	ARG75	H127_HAT	HIS127	CB	CB	9.6760	side_chain_root_spacing	experimental_side_chain_root_geometry
