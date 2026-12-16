@@ -1,0 +1,3 @@
+structure	source_cif	source_sha256	assembly_id	author_determined	software_determined	oligomeric_details	polymer_chain_count	polymer_chain_names	landmark_copy_count	ligand_copy_count
+2Q6I_SalL	data/pdb/2Q6I.cif	be9a8458785ce9b4f0b170243cc7bace10e7fb83ddeccf39ac6d82c7c95e5cf4	1	True	True	trimeric	3	A1,A2,A3	6	6
+1RQP_FDAS	data/pdb/1RQP.cif	1900f8b311a75ed3321fc5282bb8fbff2683fc6471b159a413a4c84f1b98aa35	1	True	False	hexameric	6	A1,B1,C1,A2,B2,C2	12	6

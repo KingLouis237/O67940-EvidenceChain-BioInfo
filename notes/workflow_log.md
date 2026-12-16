@@ -3202,3 +3202,57 @@ The transformed PDB contains 11 separate provenance REMARK records, contains no 
 The derived PDB and validation table were regenerated deterministically and reproduced byte-for-byte before freezing.
 
 This layer supports reproducible visualization and spatial comparison only. It does not demonstrate equivalent catalysis, biochemical function, substrate specificity or oligomeric state.
+
+## 2026-12-16 — SalL and FDAS biological-assembly ligand context frozen
+
+Biological assembly context was reconstructed directly from the frozen RCSB mmCIF assembly definitions using Gemmi 0.7.5. This step was performed before any O67940-to-halogenase ligand-pocket comparison because ligand environments can span protomer interfaces and therefore cannot be treated as purely intrachain geometry.
+
+Inputs:
+
+- `data/pdb/2Q6I.cif`
+  SHA-256:
+  `be9a8458785ce9b4f0b170243cc7bace10e7fb83ddeccf39ac6d82c7c95e5cf4`
+
+- `data/pdb/1RQP.cif`
+  SHA-256:
+  `1900f8b311a75ed3321fc5282bb8fbff2683fc6471b159a413a4c84f1b98aa35`
+
+Permanent script:
+
+`scripts/05_evolutionary_active_site_context/audit_halogenase_assembly_context.py`
+
+SHA-256:
+
+`ec1dbe34949792713d77b38c26a0871c56e4ed7705f079b01d14cd70d6366b08`
+
+Derived outputs:
+
+- `results/active_site_structure/local_geometry/halogenase_pocket/O67940_halogenase_assembly_summary.tsv`
+  SHA-256:
+  `0730a3fdc7bb318fff267f01d493f5ec8c269e88ec175867f097ed04b2c0673b`
+
+- `results/active_site_structure/local_geometry/halogenase_pocket/O67940_halogenase_assembly_landmark_copies.tsv`
+  SHA-256:
+  `ed2937daec4a1a6fb63921c7601bd5676db86f880010de73f2335430c796df63`
+
+- `results/active_site_structure/local_geometry/halogenase_pocket/O67940_halogenase_ligand_chain_minima.tsv`
+  SHA-256:
+  `a95c1cfc2cc3565ad62b33b88673669509c6a56aa19bfd59d02888cd191c16ef`
+
+- `results/active_site_structure/local_geometry/halogenase_pocket/O67940_halogenase_assembly_validation.tsv`
+  SHA-256:
+  `24e9a43c00af92a2ab88f84e65f6a7fe92fbf9a1d0fb43de5a5b1473ee13185b`
+
+Assembly 1 of 2Q6I reconstructed as the expected trimer with polymer chains A1, A2 and A3. The assembly contained three copies each of the experimentally anchored SalL Y70 and G131 positions and three symmetry-equivalent copies each of 5CD500 and MET600.
+
+For every 5CD500 copy, two polymer protomers were directly proximal to the ligand: minimum ligand-to-chain heavy-atom distances were 2.5436 A and 2.8670 A, whereas the third protomer was 14.2888 A away. The symmetry-equivalent ligand sites reproduced this topology. MET600 showed the same two-protomer organization, with nearest-chain minima of 3.0081 A and 3.0496 A and the third protomer 16.9433 A away.
+
+Assembly 1 of 1RQP reconstructed as the expected hexamer with polymer chains A1, B1, C1, A2, B2 and C2. The assembly contained six copies each of the experimentally anchored FDAS T75 and S158 positions and six symmetry-equivalent SAM500 copies.
+
+For every SAM500 copy, two protomers were directly proximal to the ligand. The two nearest chain minima ranged from 2.4965 A to 2.6721 A, whereas the third nearest protomer was at least 15.2928 A away for the corresponding symmetry-equivalent sites.
+
+These chain-minimum measurements establish biological-assembly ligand context and demonstrate that both SalL and FDAS ligand environments are directly proximal to two polymer protomers.
+
+They do not yet identify which Y70/G131 or T75/S158 copy is the ligand-facing mechanistic counterpart, do not define a complete active-site contact shell, and do not constitute evidence that O67940 binds the same ligands or has the same activity.
+
+The four derived tables were regenerated deterministically and reproduced byte-for-byte before freezing.

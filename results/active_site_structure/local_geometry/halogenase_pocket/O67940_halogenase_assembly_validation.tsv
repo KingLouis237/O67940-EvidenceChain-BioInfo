@@ -1,0 +1,11 @@
+structure	check_id	status	detail
+2Q6I_SalL	input_checksum	PASS	be9a8458785ce9b4f0b170243cc7bace10e7fb83ddeccf39ac6d82c7c95e5cf4
+2Q6I_SalL	assembly_identity	PASS	assembly=1; oligomeric_details=trimeric
+2Q6I_SalL	polymer_chain_count	PASS	3
+2Q6I_SalL	landmark_copy_count	PASS	6
+2Q6I_SalL	ligand_copy_count	PASS	6
+1RQP_FDAS	input_checksum	PASS	1900f8b311a75ed3321fc5282bb8fbff2683fc6471b159a413a4c84f1b98aa35
+1RQP_FDAS	assembly_identity	PASS	assembly=1; oligomeric_details=hexameric
+1RQP_FDAS	polymer_chain_count	PASS	6
+1RQP_FDAS	landmark_copy_count	PASS	12
+1RQP_FDAS	ligand_copy_count	PASS	6
