@@ -3126,3 +3126,79 @@ Minimum group distances are used rather than requiring arbitrary correspondence 
 No measured N-O or N-N separation was classified as a hydrogen bond, salt bridge or catalytic contact. No ligand-relative geometry, biological-assembly-expanded contact analysis or functional classification was performed.
 
 The outputs were regenerated deterministically and reproduced byte-for-byte before freezing.
+
+## 2026-12-16 — O67940 versus 2WR8 whole-chain global superposition frozen
+
+A fixed whole-chain TM-align superposition was generated to place the canonical O67940 AlphaFold model into the experimental PH0463/2WR8 protomer coordinate frame for visualization and spatial comparison.
+
+Inputs:
+
+- canonical O67940 AlphaFold model:
+  `data/alphafold/AF-O67940-F1-model_v6.pdb`
+- experimental PH0463 structure:
+  `data/pdb/2WR8.pdb`
+
+TM-align version:
+
+`20220412`
+
+Raw TM-align output:
+
+`results/active_site_structure/local_geometry/O67940_vs_2WR8_superposition/O67940_vs_2WR8_tmalign.log`
+
+SHA-256:
+
+`172ec6bacc21b09bb12e808e08737d307370a6b5d57459a4df323bf3d715ca3a`
+
+Whole-chain transformation matrix:
+
+`results/active_site_structure/local_geometry/O67940_vs_2WR8_superposition/O67940_to_2WR8_matrix.txt`
+
+SHA-256:
+
+`89af019e48ebfe23a0e0c15c2a96a0c1e3afb69a5f47046b20b72d6335ffd27e`
+
+Permanent transformation/validation script:
+
+`scripts/05_evolutionary_active_site_context/build_O67940_2WR8_global_superposition.py`
+
+SHA-256:
+
+`74a5c285c6ec75fa5523732a52bf886fbb62b9a8b40c7b8a7c05d88935cd37a8`
+
+Derived O67940 coordinate representation in the 2WR8 frame:
+
+`results/active_site_structure/local_geometry/O67940_vs_2WR8_superposition/O67940_on_2WR8.pdb`
+
+SHA-256:
+
+`d36064afde81f1e3d50796b3d0a1837a64fd3922c1de9d15104ddd2a4c925513`
+
+Validation table:
+
+`results/active_site_structure/local_geometry/O67940_vs_2WR8_superposition/O67940_vs_2WR8_superposition_validation.tsv`
+
+SHA-256:
+
+`dd2a67d2dd31d732b9046e016d27f4c39d1b3623a733b4d636419d134511d442`
+
+TM-align treated O67940 as Chain_1 and 2WR8 as Chain_2. The comparison involved 251 versus 258 residues, with 248 aligned residues, RMSD 2.08 A and a TM-score of 0.87165 when normalized by the 258-residue 2WR8 reference. These values describe global structural similarity and the transformation context; they are not treated as biochemical-function evidence.
+
+The TM-align matrix was applied directly to all 2007 O67940 coordinate records. The derived PDB preserves atom and residue identities and contains explicit REMARK 999 provenance records identifying it as a derived visualization coordinate representation rather than a new structural model.
+
+Rigid-body validation showed:
+
+- determinant of rotation matrix = 1.000000000039
+- maximum absolute orthogonality error = 8.493e-11
+- maximum coordinate serialization error = 0.000500 A
+- maximum change in the previously frozen D69/R76/H126 C-alpha, C-beta, functional minimum-distance and centroid geometry after transformation = 0.000895 A
+
+The 2WR8 reference file remained unchanged.
+
+The global fit used no local D69/R76/H126 fitting. Consequently, subsequent visualization of those residues will use an independently determined whole-chain transformation rather than forcing the mechanistic positions into agreement.
+
+The transformed PDB contains 11 separate provenance REMARK records, contains no literal escaped-newline tokens and keeps each provenance record within the conventional 80-column PDB width.
+
+The derived PDB and validation table were regenerated deterministically and reproduced byte-for-byte before freezing.
+
+This layer supports reproducible visualization and spatial comparison only. It does not demonstrate equivalent catalysis, biochemical function, substrate specificity or oligomeric state.

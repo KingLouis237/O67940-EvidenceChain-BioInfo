@@ -1,0 +1,15 @@
+check_id	status	detail
+input_checksums	PASS	canonical O67940, 2WR8, raw TM-align log and matrix matched expected SHA-256
+tmalign_version	PASS	TM-align Version 20220412
+alignment_direction	PASS	O67940 Chain_1 globally superimposed onto 2WR8 Chain_2
+alignment_summary	PASS	251 vs 258 residues; aligned length 248; RMSD 2.08 A; reference-normalized TM-score 0.87165
+rotation_determinant	PASS	det(U)=1.000000000039
+rotation_orthogonality	PASS	max_abs(U^T U - I)=8.493e-11
+transformed_coordinate_count	PASS	2007 coordinate records transformed
+atom_identity_preservation	PASS	record, serial, atom, altloc, residue, chain, residue number and insertion code preserved
+pdb_serialization_precision	PASS	maximum axis error after 0.001-A PDB serialization=0.000500 A
+internal_geometry_invariance	PASS	C-alpha, C-beta, functional minimum and centroid distances for D69/R76/H126 preserved after rigid transformation; max_abs_delta=0.000895 A
+reference_unchanged	PASS	2WR8 remained an unchanged reference with SHA-256=0d7c09fac5e228373001a1142c35f5f327bdcf454d9c1777c67edc36ceca67b8
+fit_scope	PASS	single whole-chain TM-align transform; no local D69/R76/H126 fitting
+transformed_pdb_provenance	PASS	11 separate REMARK 999 provenance records present; no literal escaped newline tokens; all <=80 columns
+interpretation_scope	PASS	superposition supports visualization and spatial comparison only; no biochemical-function inference
